@@ -27,14 +27,6 @@ int main()
         cin >> n;
         vector<ll> v(n);
         in(v);
-        ll mn = choto(v), mx = boro(v);
-        ll b = mn ^ mx;
-        ll x = 1LL << 31;
-        while (x && !(x & b))
-        {
-            x >>= 1;
         }
-        cout << (mx | (x ? x - 1 : 0)) << tata;
-    }
     return 0;
 }

@@ -23,26 +23,31 @@ int main()
     cin >> t;
     while (t--)
     {
-        ll n;
-        cin >> n;
-        string s;
-        cin >> s;
-        vector<ll> v;
-        loop(i, 0, n)
+        ll n, k, p, s = 0;
+        cin >> n >> k >> p;
+        vector<ll> v(n), freq(n);
+        in(v);
+        sajai(v);
+        freq[0] = v[0];
+        for (int i = 1; i < n; i++)
         {
-            if (s[i] == '1')
+            freq[i] = freq[i - 1] + v[i];
+        }
+        for (int i = 0; i < n; i++)
+        {
+            if ((freq[i + k - 1] - freq[i] + v[i]) < p && i <= n - k)
             {
-                v.pb(i);
+                s += p;
+                i = i + k - 1;
+                // cout<<"ah ";
+            }
+            else
+            {
+                s += freq[n - 1] - freq[i] + v[i];
+                break;
             }
         }
-        if (v.size() == 2)
-        {
-            cout << 1 << tata;
-        }
-        else
-        {
-            cout << v.back() - v[0] << tata;
-        }
+        cout << s << tata;
     }
     return 0;
 }

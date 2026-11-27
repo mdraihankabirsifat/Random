@@ -23,29 +23,34 @@ int main()
     cin >> t;
     while (t--)
     {
-        ll n, o = 0, e = 0;
-        cin >> n;
-        vector<ll> v(n);
-        in(v);
-        for (int i = 0; i < n; i++)
+        ll n, a, b, i = 0, c = 0;
+        cin >> n >> a >> b;
+        vector<int> v(n);
+        while (!v[i])
         {
-            if (v[i] % 2)
+            v[i]++;
+            i = (i + a) % n;
+        }
+        // out(v);
+        // cout << tata;
+
+        i = 0;
+        while (!v[i] || v[i] == 1)
+        {
+            v[i]++;
+            i = (i + b) % n;
+        }
+        // out(v);
+        // cout << tata;
+
+        for (i = 0; i < n; i++)
+        {
+            if (v[i] == 2)
             {
-                o++;
-            }
-            else
-            {
-                e++;
+                c++;
             }
         }
-        if ((e == 1 && o == 1) || (e == 0 && o == 3))
-        {
-            cout << "Larpity" << tata;
-        }
-        else
-        {
-            cout << "Moggity" << tata;
-        }
+        cout << c << tata;
     }
     return 0;
 }
